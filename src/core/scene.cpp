@@ -1,75 +1,31 @@
 #include "core/scene.h"
-#include "core/sprite.h"
+#include "core/node_2d.h"
+#include <algorithm>
+#include <functional>
 
-Scene::Scene(const std::string& name)
-    : Project(name)
-    , m_active(false) {
+// ============================================================
+// 场景栈行为
+// ============================================================
+
+bool Scene::isOverlay() const {
+    return m_overlay;
 }
 
-// === 生命周期 ===
-
-void Scene::onEnter() {
-    m_active = true;
+void Scene::setOverlay(bool overlay) {
+    m_overlay = overlay;
 }
 
-void Scene::onExit() {
-    m_active = false;
+bool Scene::getPausesBelow() const {
+    return m_pausesBelow;
 }
 
-void Scene::onUpdate(float deltaTime) {
-    for (auto& obj : m_objects) {
-        if (obj) {
-            obj->update(deltaTime);
-        }
-    }
+void Scene::setPausesBelow(bool pauses) {
+    m_pausesBelow = pauses;
 }
 
-void Scene::onRender(SDL_Renderer* renderer) {
-    if (!renderer) return;
-
-    // 按图层排序（layer 大的在后 → 渲染在上层）
-    std::stable_sort(m_objects.begin(), m_objects.end(),
-        [](const std::shared_ptr<Sprite>& a, const std::shared_ptr<Sprite>& b) {
-            if (!a || !b) return false;
-            return a->getLayer() < b->getLayer();
-        });
-
-    for (auto& obj : m_objects) {
-        if (obj) {
-            obj->draw(renderer);
-        }
-    }
-}
-
-// === SDL 事件 ===
-
-void Scene::handleEvent(const SDL_Event& event) {
-    for (auto& obj : m_objects) {
-        if (obj) {
-            obj->handleEvent(event);
-        }
-    }
-}
-
-// === 对象管理 ===
-
-void Scene::addObject(std::shared_ptr<Sprite> obj) {
-    if (obj) {
-        m_objects.push_back(obj);
-    }
-}
-
-void Scene::removeObject(std::shared_ptr<Sprite> obj) {
-    m_objects.erase(
-        std::remove(m_objects.begin(), m_objects.end(), obj),
-        m_objects.end());
-}
-
-void Scene::clearObjects() {
-    m_objects.clear();
-}
-
-// === 状态 ===
+// ============================================================
+// 状态
+// ============================================================
 
 bool Scene::isActive() const {
     return m_active;
@@ -77,4 +33,55 @@ bool Scene::isActive() const {
 
 void Scene::setActive(bool active) {
     m_active = active;
+}
+
+// ============================================================
+// 生命周期
+// ============================================================
+
+void Scene::onEnter() {
+    m_active = true;
+    // 子类重写：在这里通过 addChild() 构建场景内容
+}
+
+void Scene::onExit() {
+    m_active = false;
+    // 子类重写：清理场景资源
+    // 注意：子节点会由 Node::propagateExit() 自动递归调用 onExit()
+}
+
+// ============================================================
+// 渲染（按 layer 排序绘制所有 Node2D 子孙）
+// ============================================================
+
+void Scene::collectRenderables(std::vector<Node2D*>& out) const {
+    std::function<void(const Node*)> collect = [&](const Node* node) {
+        if (!node->isActive()) return;
+
+        if (auto* n2d = dynamic_cast<Node2D*>(const_cast<Node*>(node))) {
+            out.push_back(n2d);
+        }
+
+        for (auto* child : node->getChildren()) {
+            collect(child);
+        }
+    };
+    collect(this);
+}
+
+void Scene::onRender(SDL_Renderer* renderer) {
+    // 收集所有 Node2D 子孙
+    std::vector<Node2D*> renderables;
+    collectRenderables(renderables);
+
+    // 按全局图层稳定排序
+    std::stable_sort(renderables.begin(), renderables.end(),
+        [](const Node2D* a, const Node2D* b) {
+            return a->getGlobalLayer() < b->getGlobalLayer();
+        });
+
+    // 逐一绘制
+    for (auto* node : renderables) {
+        node->draw(renderer);
+    }
 }

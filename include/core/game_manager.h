@@ -1,53 +1,65 @@
 #ifndef GAME_MANAGER_H
 #define GAME_MANAGER_H
 
-#include <memory>
-#include <vector>
 #include <string>
+#include <memory>
 #include <SDL3/SDL.h>
+#include "core/scene_tree.h"
 
 class Scene;
 
 /**
- * GameManager 类 —— 游戏管理类（单例）
- * 持有 SDL_Window / SDL_Renderer，驱动游戏主循环、场景切换
+ * GameManager 类 —— 游戏管理单例
+ *
+ * 职责：
+ *   - SDL 初始化（窗口 + 渲染器）
+ *   - 持有 SceneTree，委托场景栈管理
+ *   - 主循环（固定步长 60FPS）
+ *
+ * 用法：
+ *   auto& gm = GameManager::getInstance();
+ *   gm.init("RPG Adventure", 1024, 768);
+ *   gm.changeScene(std::make_unique<MainMenuScene>());
+ *   gm.run();
  */
 class GameManager {
 public:
     static GameManager& getInstance();
 
+    ~GameManager();
+
+    // === 初始化 / 退出 ===
+    bool init(const std::string& title, int width, int height);
+    void exit();
+
+    // === 主循环 ===
+    void run();
+
+    // === SDL 资源 ===
+    SDL_Window*   getWindow() const;
+    SDL_Renderer* getRenderer() const;
+    int getWindowWidth()  const;
+    int getWindowHeight() const;
+
+    // === 场景管理（委托给 SceneTree） ===
+    SceneTree& getSceneTree();
+
+    void pushScene(std::unique_ptr<Scene> scene);
+    void popScene();
+    void changeScene(std::unique_ptr<Scene> scene);
+
+    // 禁止拷贝
     GameManager(const GameManager&) = delete;
     GameManager& operator=(const GameManager&) = delete;
 
-    // === 生命周期 ===
-    bool init(const std::string& title, int width, int height);
-    void run();   // SDL 主循环
-    void quit();
-
-    // === 场景管理 ===
-    void pushScene(std::shared_ptr<Scene> scene);
-    void popScene();
-    void changeScene(std::shared_ptr<Scene> scene);
-    std::shared_ptr<Scene> getCurrentScene() const;
-
-    // === SDL 访问 ===
-    SDL_Renderer* getRenderer() const;
-
-    // === 全局状态 ===
-    bool isRunning() const;
-    int  getWindowWidth()  const;
-    int  getWindowHeight() const;
-
 private:
     GameManager() = default;
-    ~GameManager();
 
-    SDL_Window*   m_window   = nullptr;
-    SDL_Renderer* m_renderer = nullptr;
-    int m_windowWidth  = 1280;
-    int m_windowHeight = 720;
-
-    std::vector<std::shared_ptr<Scene>> m_sceneStack;
+    SDL_Window*   m_window       = nullptr;
+    SDL_Renderer* m_renderer     = nullptr;
+    int m_windowWidth  = 800;
+    int m_windowHeight = 600;
+    SceneTree m_sceneTree;
     bool m_running = false;
 };
 

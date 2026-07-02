@@ -5,49 +5,54 @@
 #include <memory>
 #include <algorithm>
 #include <SDL3/SDL.h>
-#include "core/project.h"
+#include "core/node.h"
 
-class Sprite;
+class Node2D;
 
 /**
- * Scene 类 —— 继承 Project，所有界面的基类
+ * Scene 类 —— 继承 Node，Godot 风格场景（节点树根）
  *
- * 管理对象列表，每帧由 GameManager 驱动：
- *   1. handleEvent() → SDL 事件分发
- *   2. onUpdate()     → 逻辑更新
- *   3. onRender()     → 按图层排序后 SDL3 绘制
+ * 不再使用扁平 m_objects 列表，改用 Node 的树结构。
+ * 子类在 onEnter() 中通过 addChild() 构建场景内容。
  *
- * 子类通常只需 addObject() 填充列表即可。
+ * 支持叠加：
+ *   - m_overlay     : true 时不暂停下层场景
+ *   - m_pausesBelow : true 时阻断下层场景 update
+ *
+ * 典型用法（暂停菜单）：
+ *   pauseScene->setOverlay(true);
+ *   pauseScene->setPausesBelow(true);
+ *   sceneTree->pushScene(std::move(pauseScene));
  */
-class Scene : public Project {
+class Scene : public Node {
 public:
-    Scene() = default;
-    explicit Scene(const std::string& name);
-    virtual ~Scene() = default;
+    using Node::Node;
+
+    // === 场景栈行为 ===
+    bool isOverlay() const;
+    void setOverlay(bool overlay);
+
+    bool getPausesBelow() const;
+    void setPausesBelow(bool pauses);
 
     // === 生命周期 ===
-    virtual void onEnter();
-    virtual void onExit();
-    virtual void onUpdate(float deltaTime);
-    virtual void onRender(SDL_Renderer* renderer);
+    void onEnter() override;
+    void onExit() override;
 
-    // === SDL 事件 ===
-    virtual void handleEvent(const SDL_Event& event);
-
-    // === 对象管理 ===
-    void addObject(std::shared_ptr<Sprite> obj);
-    void removeObject(std::shared_ptr<Sprite> obj);
-    void clearObjects();
+    // === 渲染（按 layer 排序绘制所有 Node2D 子孙） ===
+    void onRender(SDL_Renderer* renderer) override;
 
     // === 状态 ===
     bool isActive() const;
     void setActive(bool active);
 
-protected:
-    std::vector<std::shared_ptr<Sprite>> m_objects;
-
 private:
-    bool m_active = false;
+    bool m_overlay     = false;
+    bool m_pausesBelow = false;
+    bool m_active      = false;
+
+    // 收集所有 Node2D 子孙节点并按 layer 排序
+    void collectRenderables(std::vector<Node2D*>& out) const;
 };
 
 #endif // SCENE_H
