@@ -47,74 +47,65 @@ build cmake_object_order_depends_target_rpg_core: phony || .
 build CMakeFiles/rpg_core.dir/src/core/node.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/core/node.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\core\node.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
 
 build CMakeFiles/rpg_core.dir/src/core/node_2d.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/core/node_2d.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\core\node_2d.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
 
 build CMakeFiles/rpg_core.dir/src/core/scene.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/core/scene.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\core\scene.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
 
 build CMakeFiles/rpg_core.dir/src/core/scene_tree.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/core/scene_tree.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\core\scene_tree.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
 
 build CMakeFiles/rpg_core.dir/src/core/sprite.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/core/sprite.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\core\sprite.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
 
 build CMakeFiles/rpg_core.dir/src/core/game_manager.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/core/game_manager.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\core\game_manager.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\core
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
 
 build CMakeFiles/rpg_core.dir/src/ui/button.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/ui/button.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\ui\button.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\ui
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
 
 build CMakeFiles/rpg_core.dir/src/utils/log.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/utils/log.cpp || cmake_object_order_depends_target_rpg_core
   DEP_FILE = CMakeFiles\rpg_core.dir\src\utils\log.cpp.obj.d
   FLAGS = -std=gnu++17
-  INCLUDES = -ID:/programs/swork/include
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\utils
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
-  TARGET_PDB = librpg_core.pdb
+
+build CMakeFiles/rpg_core.dir/src/scenes/demo_scene.cpp.obj: CXX_COMPILER__rpg_core_unscanned_ D$:/programs/swork/src/scenes/demo_scene.cpp || cmake_object_order_depends_target_rpg_core
+  DEP_FILE = CMakeFiles\rpg_core.dir\src\scenes\demo_scene.cpp.obj.d
+  FLAGS = -std=gnu++17
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
+  OBJECT_DIR = CMakeFiles\rpg_core.dir
+  OBJECT_FILE_DIR = CMakeFiles\rpg_core.dir\src\scenes
 
 
 # =============================================================================
@@ -124,13 +115,45 @@ build CMakeFiles/rpg_core.dir/src/utils/log.cpp.obj: CXX_COMPILER__rpg_core_unsc
 #############################################
 # Link the static library librpg_core.a
 
-build librpg_core.a: CXX_STATIC_LIBRARY_LINKER__rpg_core_ CMakeFiles/rpg_core.dir/src/core/node.cpp.obj CMakeFiles/rpg_core.dir/src/core/node_2d.cpp.obj CMakeFiles/rpg_core.dir/src/core/scene.cpp.obj CMakeFiles/rpg_core.dir/src/core/scene_tree.cpp.obj CMakeFiles/rpg_core.dir/src/core/sprite.cpp.obj CMakeFiles/rpg_core.dir/src/core/game_manager.cpp.obj CMakeFiles/rpg_core.dir/src/ui/button.cpp.obj CMakeFiles/rpg_core.dir/src/utils/log.cpp.obj
+build librpg_core.a: CXX_STATIC_LIBRARY_LINKER__rpg_core_ CMakeFiles/rpg_core.dir/src/core/node.cpp.obj CMakeFiles/rpg_core.dir/src/core/node_2d.cpp.obj CMakeFiles/rpg_core.dir/src/core/scene.cpp.obj CMakeFiles/rpg_core.dir/src/core/scene_tree.cpp.obj CMakeFiles/rpg_core.dir/src/core/sprite.cpp.obj CMakeFiles/rpg_core.dir/src/core/game_manager.cpp.obj CMakeFiles/rpg_core.dir/src/ui/button.cpp.obj CMakeFiles/rpg_core.dir/src/utils/log.cpp.obj CMakeFiles/rpg_core.dir/src/scenes/demo_scene.cpp.obj
   OBJECT_DIR = CMakeFiles\rpg_core.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_COMPILE_PDB = CMakeFiles\rpg_core.dir\rpg_core.pdb
   TARGET_FILE = librpg_core.a
-  TARGET_PDB = librpg_core.pdb
+  TARGET_PDB = rpg_core.a.dbg
+
+# =============================================================================
+# Object build statements for EXECUTABLE target rpg_game
+
+
+#############################################
+# Order-only phony target for rpg_game
+
+build cmake_object_order_depends_target_rpg_game: phony || cmake_object_order_depends_target_rpg_core
+
+build CMakeFiles/rpg_game.dir/src/main.cpp.obj: CXX_COMPILER__rpg_game_unscanned_ D$:/programs/swork/src/main.cpp || cmake_object_order_depends_target_rpg_game
+  DEP_FILE = CMakeFiles\rpg_game.dir\src\main.cpp.obj.d
+  FLAGS = -std=gnu++17
+  INCLUDES = -ID:/programs/swork/include -ID:/mingw64/include/SDL3_image
+  OBJECT_DIR = CMakeFiles\rpg_game.dir
+  OBJECT_FILE_DIR = CMakeFiles\rpg_game.dir\src
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target rpg_game
+
+
+#############################################
+# Link the executable rpg_game.exe
+
+build rpg_game.exe: CXX_EXECUTABLE_LINKER__rpg_game_ CMakeFiles/rpg_game.dir/src/main.cpp.obj | librpg_core.a D$:/mingw64/lib/libSDL3_image.dll.a D$:/mingw64/lib/libSDL3.dll.a || librpg_core.a
+  LINK_LIBRARIES = librpg_core.a  D:/mingw64/lib/libSDL3_image.dll.a  D:/mingw64/lib/libSDL3.dll.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\rpg_game.dir
+  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D D:\programs\swork\build && D:\mingw64\bin\cmake.exe -E make_directory D:/programs/swork/build/assets/textures/backgrounds && D:\mingw64\bin\cmake.exe -E make_directory D:/programs/swork/build/assets/textures/characters && D:\mingw64\bin\cmake.exe -E make_directory D:/programs/swork/build/assets/textures/ui && D:\mingw64\bin\cmake.exe -E make_directory D:/programs/swork/build/assets/fonts && D:\mingw64\bin\cmake.exe -E make_directory D:/programs/swork/build/assets/data && D:\mingw64\bin\cmake.exe -E copy_if_different D:/programs/swork/assets/textures/backgrounds/background.jpg D:/programs/swork/build/assets/textures/backgrounds/background.jpg && D:\mingw64\bin\cmake.exe -E copy_if_different D:/programs/swork/assets/textures/characters/player.png D:/programs/swork/build/assets/textures/characters/player.png"
+  PRE_LINK = cd .
+  TARGET_FILE = rpg_game.exe
+  TARGET_IMPLIB = librpg_game.dll.a
+  TARGET_PDB = rpg_game.exe.dbg
 
 
 #############################################
@@ -160,6 +183,8 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 build rpg_core: phony librpg_core.a
 
+build rpg_game: phony rpg_game.exe
+
 # =============================================================================
 # Folder targets.
 
@@ -168,7 +193,7 @@ build rpg_core: phony librpg_core.a
 #############################################
 # Folder: D:/programs/swork/build
 
-build all: phony librpg_core.a
+build all: phony librpg_core.a rpg_game.exe
 
 # =============================================================================
 # Built-in targets
@@ -177,14 +202,14 @@ build all: phony librpg_core.a
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja D$:/programs/swork/build/cmake_install.cmake: RERUN_CMAKE | CMakeCache.txt CMakeFiles/4.1.0/CMakeCXXCompiler.cmake CMakeFiles/4.1.0/CMakeRCCompiler.cmake CMakeFiles/4.1.0/CMakeSystem.cmake D$:/mingw64/lib/cmake/SDL3/SDL3Config.cmake D$:/mingw64/lib/cmake/SDL3/SDL3ConfigVersion.cmake D$:/mingw64/lib/cmake/SDL3/SDL3headersTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXCompiler.cmake.in D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXCompilerABI.cpp D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCommonLanguageInclude.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCompilerIdDetection.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompilerSupport.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineRCCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineSystem.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeGenericSystem.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeInitializeConfigs.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeLanguageInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeNinjaFindMake.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeParseImplicitIncludeInfo.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeParseImplicitLinkInfo.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeParseLibraryArchitecture.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeRCCompiler.cmake.in D$:/mingw64/share/cmake-4.1/Modules/CMakeRCInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystem.cmake.in D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInitialize.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeTestCompilerCommon.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeTestRCCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/ADSP-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/ARMCC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/ARMClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/AppleClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Borland-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/CMakeCommonCompilerMacros.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Clang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Clang-DetermineCompilerInternal.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Cray-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/CrayClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Diab-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Embarcadero-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Fujitsu-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GHS-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX-CXXImportStd.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-FindBinUtils.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/HP-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IAR-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Intel-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/MSVC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/NVHPC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/NVIDIA-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/OrangeC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/PGI-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/PathScale-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Renesas-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/SCO-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/TI-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/TIClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Tasking-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Watcom-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/XL-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/FeatureSummary.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCXXLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCommonLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeInspectCXXLinker.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/FeatureTesting.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-Determine-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX-ABI.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-Initialize.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-windres.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/WindowsPaths.cmake D$:/programs/swork/CMakeLists.txt
+build build.ninja D$:/programs/swork/build/cmake_install.cmake: RERUN_CMAKE | CMakeCache.txt CMakeFiles/4.1.0/CMakeCXXCompiler.cmake CMakeFiles/4.1.0/CMakeRCCompiler.cmake CMakeFiles/4.1.0/CMakeSystem.cmake D$:/mingw64/lib/cmake/SDL3/SDL3Config.cmake D$:/mingw64/lib/cmake/SDL3/SDL3ConfigVersion.cmake D$:/mingw64/lib/cmake/SDL3/SDL3headersTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_image-shared-targets-release.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_image-shared-targets.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_imageConfig.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_imageConfigVersion.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCommonLanguageInclude.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeGenericSystem.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeInitializeConfigs.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeLanguageInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeRCInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInitialize.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/CMakeCommonCompilerMacros.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/FeatureSummary.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCXXLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCommonLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX-ABI.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-Initialize.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-windres.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/WindowsPaths.cmake D$:/programs/swork/CMakeLists.txt
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build CMakeCache.txt CMakeFiles/4.1.0/CMakeCXXCompiler.cmake CMakeFiles/4.1.0/CMakeRCCompiler.cmake CMakeFiles/4.1.0/CMakeSystem.cmake D$:/mingw64/lib/cmake/SDL3/SDL3Config.cmake D$:/mingw64/lib/cmake/SDL3/SDL3ConfigVersion.cmake D$:/mingw64/lib/cmake/SDL3/SDL3headersTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXCompiler.cmake.in D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXCompilerABI.cpp D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCommonLanguageInclude.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCompilerIdDetection.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineCompilerSupport.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineRCCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeDetermineSystem.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeGenericSystem.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeInitializeConfigs.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeLanguageInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeNinjaFindMake.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeParseImplicitIncludeInfo.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeParseImplicitLinkInfo.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeParseLibraryArchitecture.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeRCCompiler.cmake.in D$:/mingw64/share/cmake-4.1/Modules/CMakeRCInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystem.cmake.in D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInitialize.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeTestCompilerCommon.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeTestRCCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/ADSP-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/ARMCC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/ARMClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/AppleClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Borland-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/CMakeCommonCompilerMacros.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Clang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Clang-DetermineCompilerInternal.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Cray-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/CrayClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Diab-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Embarcadero-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Fujitsu-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GHS-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX-CXXImportStd.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-FindBinUtils.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/HP-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IAR-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Intel-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/MSVC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/NVHPC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/NVIDIA-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/OrangeC-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/PGI-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/PathScale-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Renesas-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/SCO-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/TI-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/TIClang-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Tasking-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/Watcom-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/XL-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake D$:/mingw64/share/cmake-4.1/Modules/FeatureSummary.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCXXLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCommonLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeInspectCXXLinker.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/FeatureTesting.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-Determine-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX-ABI.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-Initialize.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-windres.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/WindowsPaths.cmake D$:/programs/swork/CMakeLists.txt: phony
+build CMakeCache.txt CMakeFiles/4.1.0/CMakeCXXCompiler.cmake CMakeFiles/4.1.0/CMakeRCCompiler.cmake CMakeFiles/4.1.0/CMakeSystem.cmake D$:/mingw64/lib/cmake/SDL3/SDL3Config.cmake D$:/mingw64/lib/cmake/SDL3/SDL3ConfigVersion.cmake D$:/mingw64/lib/cmake/SDL3/SDL3headersTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3sharedTargets.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets-release.cmake D$:/mingw64/lib/cmake/SDL3/SDL3testTargets.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_image-shared-targets-release.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_image-shared-targets.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_imageConfig.cmake D$:/mingw64/lib/cmake/SDL3_image/SDL3_imageConfigVersion.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCXXInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeCommonLanguageInclude.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeGenericSystem.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeInitializeConfigs.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeLanguageInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeRCInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/CMakeSystemSpecificInitialize.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/CMakeCommonCompilerMacros.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Compiler/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/FeatureSummary.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCXXLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Internal/CMakeCommonLinkerInformation.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Linker/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX-ABI.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU-CXX.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-GNU.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-Initialize.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows-windres.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/Windows.cmake D$:/mingw64/share/cmake-4.1/Modules/Platform/WindowsPaths.cmake D$:/programs/swork/CMakeLists.txt: phony
 
 
 #############################################

@@ -1,0 +1,19 @@
+[04:59:42.287] [重要] GameManager::init: RPG Demo (1024x768)
+[04:59:42.287] [调试] SDL_Init...
+[04:59:42.317] [调试] SDL_CreateWindow...
+[04:59:42.383] [调试] SDL_CreateRenderer...
+[04:59:42.593] [重要] GameManager::init: OK
+[04:59:42.593] [重要] changeScene: -> "DemoScene"
+[04:59:42.593] [调试] onEnter: /DemoScene
+[04:59:42.593] [调试] loadTexture: "Background" <- assets/textures/backgrounds/background.jpg
+[04:59:42.628] [重要] texture loaded: "Background" 1486x1085
+[04:59:42.629] [调试] onEnter: /DemoScene/Background
+[04:59:42.629] [调试] addChild: "Background" -> "DemoScene" [1 children]
+[04:59:42.629] [调试] loadTexture: "Player" <- assets/textures/characters/player.png
+[04:59:42.707] [重要] texture loaded: "Player" 1635x2304
+[04:59:42.707] [调试] onEnter: /DemoScene/Player
+[04:59:42.707] [调试] addChild: "Player" -> "DemoScene" [2 children]
+[04:59:42.707] [重要] DemoScene: ready — bg + player
+[04:59:42.707] [调试] onEnter: /DemoScene/Background
+[04:59:42.707] [调试] onEnter: /DemoScene/Player
+[04:59:42.707] [重要] GameManager::run: main loop start

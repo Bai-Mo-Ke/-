@@ -1,3 +1,4 @@
 D:/programs/swork/build/CMakeFiles/rpg_core.dir
+D:/programs/swork/build/CMakeFiles/rpg_game.dir
 D:/programs/swork/build/CMakeFiles/edit_cache.dir
 D:/programs/swork/build/CMakeFiles/rebuild_cache.dir

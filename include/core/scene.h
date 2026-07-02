@@ -51,8 +51,9 @@ private:
     bool m_pausesBelow = false;
     bool m_active      = false;
 
-    // 收集所有 Node2D 子孙节点并按 layer 排序
+    // 收集所有 Node2D 子孙节点
     void collectRenderables(std::vector<Node2D*>& out) const;
+    static void collectRenderablesRecursive(Node* node, std::vector<Node2D*>& out);
 };
 
 #endif // SCENE_H

@@ -1,78 +1,82 @@
 #include "core/node.h"
 #include "core/scene_tree.h"
+#include "utils/log.h"
 #include <algorithm>
-
-// ============================================================
-// 构造 / 析构
-// ============================================================
+#include <sstream>
+#include <utility>
 
 Node::Node(std::string name)
     : m_name(std::move(name)) {
 }
 
 Node::~Node() {
-    // 子节点 unique_ptr 自动析构（递归）
-    // 如果还在场景树中，通知退出
     if (m_sceneTree) {
         propagateExit();
     }
 }
 
 // ============================================================
-// 名称
+// 名称 / 路径
 // ============================================================
 
-const std::string& Node::getName() const {
-    return m_name;
-}
+const std::string& Node::getName() const { return m_name; }
+void Node::setName(const std::string& name) { m_name = name; }
 
-void Node::setName(const std::string& name) {
-    m_name = name;
+std::string Node::getPath() const {
+    if (!m_parent) return "/" + m_name;
+    std::vector<const Node*> chain;
+    for (const Node* p = this; p; p = p->m_parent) chain.push_back(p);
+
+    std::ostringstream oss;
+    for (auto it = chain.rbegin(); it != chain.rend(); ++it)
+        oss << "/" << (*it)->m_name;
+    return oss.str();
 }
 
 // ============================================================
 // 树结构
 // ============================================================
 
-Node* Node::getParent() const {
-    return m_parent;
-}
+Node* Node::getParent() const { return m_parent; }
 
 int Node::getIndex() const {
     if (!m_parent) return -1;
-    const auto& siblings = m_parent->m_children;
-    for (size_t i = 0; i < siblings.size(); ++i) {
-        if (siblings[i].get() == this) return int(i);
-    }
+    const auto& s = m_parent->m_children;
+    for (size_t i = 0; i < s.size(); ++i)
+        if (s[i].get() == this) return int(i);
     return -1;
 }
 
 void Node::addChild(std::unique_ptr<Node> child) {
     if (!child) return;
-    // 防止把自己加为子节点
-    if (child.get() == this) return;
-    // 防止把祖先加为子节点（循环引用）
-    if (child->isAncestorOf(this)) return;
+    if (child.get() == this) {
+        Log::getInstance().log(2, "addChild: self-loop rejected [" + m_name + "]");
+        return;
+    }
+    if (child->isAncestorOf(this)) {
+        Log::getInstance().log(2, "addChild: cycle rejected [" + child->m_name + " -> " + m_name + "]");
+        return;
+    }
 
-    // 如果 child 已有父节点，先从旧父节点移除
+    std::string childName = child->m_name;
+
     if (child->m_parent) {
         child->m_parent->removeChild(child.get());
     }
-
-    // 如果 child 已在场景树中，先退出
     if (child->m_sceneTree) {
         child->propagateExit();
     }
 
     child->m_parent = this;
-
-    // 继承场景树
     if (m_sceneTree) {
         child->propagateEnter(m_sceneTree);
     }
 
     onChildAdded(child.get());
     m_children.push_back(std::move(child));
+
+    Log::getInstance().log(2, "addChild: \"" + childName + "\" -> \"" + m_name +
+             "\" [" + std::to_string(m_children.size()) + " children]");
 }
 
 std::unique_ptr<Node> Node::removeChild(Node* child) {
@@ -80,19 +84,18 @@ std::unique_ptr<Node> Node::removeChild(Node* child) {
 
     auto it = std::find_if(m_children.begin(), m_children.end(),
         [child](const std::unique_ptr<Node>& p) { return p.get() == child; });
-
     if (it == m_children.end()) return nullptr;
 
-    // 退出场景树
-    if (child->m_sceneTree) {
-        child->propagateExit();
-    }
+    std::string childName = child->m_name;
 
+    if (child->m_sceneTree) child->propagateExit();
     child->m_parent = nullptr;
     onChildRemoved(child);
 
     auto result = std::move(*it);
     m_children.erase(it);
+
+    Log::getInstance().log(2, "removeChild: \"" + childName + "\" removed from \"" + m_name + "\"");
     return result;
 }
 
@@ -102,9 +105,8 @@ std::unique_ptr<Node> Node::removeChild(const std::string& name) {
 }
 
 void Node::clearChildren() {
-    while (!m_children.empty()) {
+    while (!m_children.empty())
         removeChild(m_children.back().get());
-    }
 }
 
 Node* Node::getChild(int index) const {
@@ -113,126 +115,84 @@ Node* Node::getChild(int index) const {
 }
 
 Node* Node::getChild(const std::string& name) const {
-    for (const auto& child : m_children) {
-        if (child->m_name == name) return child.get();
-    }
+    for (const auto& c : m_children)
+        if (c->m_name == name) return c.get();
     return nullptr;
 }
 
 std::vector<Node*> Node::getChildren() const {
-    std::vector<Node*> result;
-    result.reserve(m_children.size());
-    for (const auto& child : m_children) {
-        result.push_back(child.get());
-    }
-    return result;
+    std::vector<Node*> r;
+    r.reserve(m_children.size());
+    for (const auto& c : m_children) r.push_back(c.get());
+    return r;
 }
 
-int Node::getChildCount() const {
-    return int(m_children.size());
+int Node::getChildCount() const { return int(m_children.size()); }
+
+Node* Node::findNode(const std::string& path) {
+    return const_cast<Node*>(std::as_const(*this).findNode(path));
 }
 
-Node* Node::findNode(const std::string& path) const {
-    if (path.empty()) return const_cast<Node*>(this);
-
-    // 按 '/' 分割路径
+const Node* Node::findNode(const std::string& path) const {
+    if (path.empty()) return this;
     size_t pos = path.find('/');
     std::string first = (pos == std::string::npos) ? path : path.substr(0, pos);
     std::string rest  = (pos == std::string::npos) ? ""   : path.substr(pos + 1);
-
-    for (const auto& child : m_children) {
-        if (child->m_name == first) {
-            return rest.empty() ? child.get() : child->findNode(rest);
-        }
+    for (const auto& c : m_children) {
+        if (c->m_name == first)
+            return rest.empty() ? c.get() : c->findNode(rest);
     }
     return nullptr;
 }
 
 std::vector<Node*> Node::findNodes(const std::string& name) const {
-    std::vector<Node*> result;
-    for (const auto& child : m_children) {
-        if (child->m_name == name) {
-            result.push_back(child.get());
-        }
-        auto sub = child->findNodes(name);
-        result.insert(result.end(), sub.begin(), sub.end());
+    std::vector<Node*> r;
+    for (const auto& c : m_children) {
+        if (c->m_name == name) r.push_back(c.get());
+        auto sub = c->findNodes(name);
+        r.insert(r.end(), sub.begin(), sub.end());
     }
-    return result;
+    return r;
 }
 
 // ============================================================
-// 场景树
+// 场景树 / 生命周期 / 状态
 // ============================================================
 
-SceneTree* Node::getSceneTree() const {
-    return m_sceneTree;
-}
+SceneTree* Node::getSceneTree() const  { return m_sceneTree; }
+void Node::onEnter()                    {}
+void Node::onExit()                     {}
+void Node::onUpdate(float)              {}
+void Node::onRender(SDL_Renderer*)     {}
+bool Node::handleEvent(const SDL_Event&) { return false; }
+
+bool Node::isActive() const            { return m_active; }
+void Node::setActive(bool a)           { m_active = a; }
+
+bool Node::isVisible() const           { return m_visible; }
+void Node::setVisible(bool v)          { m_visible = v; }
+void Node::show()                      { m_visible = true; }
+void Node::hide()                      { m_visible = false; }
 
 // ============================================================
-// 生命周期
-// ============================================================
-
-void Node::onEnter() {
-    // 子类重写：初始化、创建子节点等
-}
-
-void Node::onExit() {
-    // 子类重写：清理资源
-}
-
-void Node::onUpdate(float /*deltaTime*/) {
-    // 子类重写：每帧逻辑
-}
-
-void Node::onRender(SDL_Renderer* /*renderer*/) {
-    // 子类重写：绘制
-}
-
-bool Node::handleEvent(const SDL_Event& /*event*/) {
-    // 子类重写：事件处理
-    // 返回 true = 事件已消费，不再继续传播
-    return false;
-}
-
-// ============================================================
-// 状态
-// ============================================================
-
-bool Node::isActive() const {
-    return m_active;
-}
-
-void Node::setActive(bool active) {
-    m_active = active;
-}
-
-// ============================================================
-// 延迟删除
+// queueFree
 // ============================================================
 
 void Node::queueFree() {
     if (m_queuedFree) return;
     m_queuedFree = true;
-    if (m_sceneTree) {
-        m_sceneTree->queueFree(this);
-    }
+    Log::getInstance().log(2, "queueFree: \"" + getPath() + "\"");
+    if (m_sceneTree) m_sceneTree->queueFree(this);
 }
 
-bool Node::isQueuedForFree() const {
-    return m_queuedFree;
-}
+bool Node::isQueuedForFree() const { return m_queuedFree; }
 
 // ============================================================
-// 子类钩子
+// 钩子
 // ============================================================
 
-void Node::onChildAdded(Node* /*child*/) {
-    // 子类重写
-}
-
-void Node::onChildRemoved(Node* /*child*/) {
-    // 子类重写
-}
+void Node::onChildAdded(Node*)   {}
+void Node::onChildRemoved(Node*) {}
 
 // ============================================================
 // 传播引擎
@@ -240,57 +200,50 @@ void Node::onChildRemoved(Node* /*child*/) {
 
 void Node::propagateEnter(SceneTree* tree) {
     m_sceneTree = tree;
+    Log::getInstance().log(2, "onEnter: " + getPath());
     onEnter();
-    for (auto& child : m_children) {
+    for (auto& child : m_children)
         child->propagateEnter(tree);
-    }
 }
 
 void Node::propagateExit() {
-    for (auto& child : m_children) {
+    Log::getInstance().log(2, "onExit: " + getPath());
+    for (auto& child : m_children)
         child->propagateExit();
-    }
     onExit();
     m_sceneTree = nullptr;
 }
 
-void Node::propagateUpdate(float deltaTime) {
+void Node::propagateUpdate(float dt) {
     if (!m_active) return;
-    onUpdate(deltaTime);
-    for (auto& child : m_children) {
-        child->propagateUpdate(deltaTime);
-    }
+    onUpdate(dt);
+    for (auto& child : m_children)
+        child->propagateUpdate(dt);
 }
 
 void Node::propagateRender(SDL_Renderer* renderer) {
-    if (!m_active) return;
+    if (!m_active || !m_visible) return;
     onRender(renderer);
-    for (auto& child : m_children) {
+    for (auto& child : m_children)
         child->propagateRender(renderer);
-    }
 }
 
 void Node::propagateEvent(const SDL_Event& event, bool& consumed) {
     if (!m_active || consumed) return;
-
-    // 子节点先处理（栈顶优先：逆序遍历）
-    for (int i = int(m_children.size()) - 1; i >= 0 && !consumed; --i) {
+    for (int i = int(m_children.size()) - 1; i >= 0 && !consumed; --i)
         m_children[i]->propagateEvent(event, consumed);
-    }
-
-    // 如果子节点没消费，交给自身
-    if (!consumed) {
-        consumed = handleEvent(event);
+    if (!consumed && handleEvent(event)) {
+        consumed = true;
+        Log::getInstance().log(2, "handleEvent: \"" + m_name + "\" consumed type=" + std::to_string(event.type));
     }
 }
 
 // ============================================================
-// 私有辅助
+// 私有
 // ============================================================
 
 bool Node::isAncestorOf(const Node* other) const {
-    for (const Node* p = other; p; p = p->m_parent) {
+    for (const Node* p = other; p; p = p->m_parent)
         if (p == this) return true;
-    }
     return false;
 }

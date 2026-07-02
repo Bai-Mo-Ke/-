@@ -1,0 +1,13 @@
+[05:43:48.758] [重要] GameManager::init: RPG Demo (1024x768)
+[05:43:49.087] [重要] GameManager::init: OK
+[05:43:49.087] [重要] changeScene: -> "DemoScene"
+[05:43:49.121] [重要] texture loaded: "Background" 1486x1085
+[05:43:49.213] [重要] texture loaded: "Player" 1635x2304
+[05:43:49.213] [重要] DemoScene: ready — bg + player
+[05:43:49.213] [重要] GameManager::run: main loop start
+[05:43:57.770] [重要] quit event type=528
+[05:43:57.771] [重要] GameManager::run: main loop end
+[05:43:57.771] [重要] GameManager::exit
+[05:43:57.771] [重要] popScene: "DemoScene" [stack=0]
+[05:43:57.881] [重要] GameManager::exit
+
